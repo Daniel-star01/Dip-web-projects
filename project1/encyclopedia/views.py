@@ -4,7 +4,7 @@ from django import forms
 from django.urls import reverse
 
 from . import util
-
+import random
 
 def index(request):
     query = request.GET.get("q")
@@ -105,3 +105,15 @@ def saveEditEntry(request):
             return HttpResponseRedirect(f"/wiki/{title}")
     else:
         return HttpResponse("cannot /GET request this endpoint.")
+
+def getrandom(request):
+    allEntries = util.list_entries()
+    random_number = random.randint(1, len(allEntries) - 1)
+
+    random_entry = allEntries[random_number]
+
+    return render(request, "encyclopedia/wiki-entry.html", {
+        "entry": util.get_entry(random_entry),
+        "title": random_entry
+    })
+
