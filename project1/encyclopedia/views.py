@@ -1,4 +1,4 @@
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django import forms
 from django.urls import reverse
@@ -77,3 +77,31 @@ def addEntry(request):
             "form": NewEntry()
         }
     )
+
+class EditEntry(forms.Form):
+    title = forms.CharField(label="Title")
+    content = forms.CharField(widget=forms.Textarea, label="Content")
+
+def editEntry(request, title):
+    return render(request, "encyclopedia/edit-entry.html", {
+        "entry": util.get_entry(title),
+        "title": title,
+        "form": EditEntry()
+    })
+
+def saveEditEntry(request):
+    if request.method == "POST":
+        form = EditEntry(
+            request.POST
+        )
+
+        if form.is_valid():
+            title = form.cleaned_data["title"]
+            content = form.cleaned_data["content"]
+                
+            util.save_entry(title, content)
+
+            # return HttpResponseRedirect(reverse(f"encyclopedia:title"))
+            return HttpResponseRedirect(f"/wiki/{title}")
+    else:
+        return HttpResponse("cannot /GET request this endpoint.")
