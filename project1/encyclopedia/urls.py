@@ -6,5 +6,7 @@ app_name="encyclopedia"
 urlpatterns = [
     path("", views.index, name="index"),
     path("wiki/add", views.addEntry, name="add"),
-    path("wiki/<str:title>", views.title, name="title"),
+    path("wiki/save", views.saveEditEntry, name="save"),
+    path("wiki/<str:title>/edit", views.editEntry, name="edit"),
+    path("wiki/<str:title>", views.title, name="title")
 ]
