@@ -35,12 +35,18 @@ def index(request):
 
 def title(request, title):
     entry = util.get_entry(title)
-    markdown = markdown2.markdown(entry)
+    if entry:
+        markdown = markdown2.markdown(entry)
 
-    return render(request, "encyclopedia/wiki-entry.html", {
-        "entry": markdown,
-        "title": title
-    })
+        return render(request, "encyclopedia/wiki-entry.html", {
+            "entry": markdown,
+            "title": title
+        })
+    else:
+        return render(request, "encyclopedia/wiki-entry.html", {
+                    "entry": None,
+                    "title": title
+                })
 
 ## -- Create new entry
 class NewEntry(forms.Form):
