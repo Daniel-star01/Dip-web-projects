@@ -5,6 +5,7 @@ from django.urls import reverse
 
 from . import util
 import random
+import markdown2
 
 def index(request):
     query = request.GET.get("q")
@@ -33,8 +34,11 @@ def index(request):
         })
 
 def title(request, title):
+    entry = util.get_entry(title)
+    markdown = markdown2.markdown(entry)
+
     return render(request, "encyclopedia/wiki-entry.html", {
-        "entry": util.get_entry(title),
+        "entry": markdown,
         "title": title
     })
 
@@ -113,7 +117,7 @@ def getrandom(request):
     random_entry = allEntries[random_number]
 
     return render(request, "encyclopedia/wiki-entry.html", {
-        "entry": util.get_entry(random_entry),
+        "entry": markdown2.markdown(util.get_entry(random_entry)),
         "title": random_entry
     })
 
